@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>도시락 정보</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="NFC 태깅으로 확인하는 OOO 도시락의 오늘의 메뉴, 영양, 알레르기 정보입니다.">
+</head>
+<body>
+    <div class="container main-page">
+        <header class="a11y-header">
+    <div class="voice-icon" role="img" aria-label="음성 안내 활성화됨"></div>
+    
+    <h1>도시락 정보</h1>
+    
+    <button class="voice-icon-btn" aria-label="도시락 외관 정보 음성 안내">
+        <span role="img" aria-label="음성 아이콘">🔊</span>
+    </button>
+</header>
+
+     <div class="bento-map new-layout" role="group" aria-label="도시락 반찬 위치 정보 다이어그램">
+    <div class="dish-container">
+        <div class="dish dish-1" data-position="좌상단" aria-label="1번 반찬, 훈제 삼겹살">
+            <span class="dish-num">1. </span>훈제 삼겹살
+        </div>
+        <div class="dish dish-6" data-position="우상단" aria-label="6번 반찬, 연근조림">
+            <span class="dish-num">6. </span>연근조림
+        </div>
+        <div class="dish dish-2" data-position="좌하단" aria-label="2번 반찬, 묵샐러드">
+            <span class="dish-num">2. </span>묵샐러드
+        </div>
+        <div class="dish dish-4" data-position="우하단" aria-label="4번 반찬, 시래기 나물 무침">
+            <span class="dish-num">4. </span>시래기 나물 무침
+        </div>
+    </div>
+    <div class="dish dish-center" data-position="가운데 원형" aria-label="3번 밥">
+        <span class="dish-num">3. </span>밥
+    </div>
+</div>
+            </section>
+        </main>
+
+        <nav class="action-buttons">
+    <a href="menu-location.html" class="btn btn-primary" aria-label="메뉴 및 반찬 위치 상세 정보 보기">
+        <span role="img" aria-label="나이프와 포크 아이콘">🍽️</span> 메뉴 및 위치
+    </a>
+    <a href="allergy-nutrition.html" class="btn btn-secondary" aria-label="알레르기 정보 및 영양 성분 상세 정보 보기">
+        <span role="img" aria-label="경고 삼각형 아이콘">⚠️</span> 영양 및 알레르기 정보
+    </a>
+</nav>
+
+<footer class="a11y-footer">
+    <a href="tel:01047734202" class="quick-action" aria-label="상담원에게 전화 연결">
+        <span role="img" aria-label="전화기 아이콘">📞</span> 상담 연결
+    </a>
+</footer>
+    </div>
+
+    <script>
+    // 1. 음성 안내 텍스트 정의
+    const dishInfo = {
+        'dish-1': '훈제삼겹살은 돼지고기 삼겹살을 염지 후 훈연하여 만든 음식입니다. 위치는 9시부터 12시방향에 위치하고 있습니다.',
+        'dish-6': '연근조림은 연근을 간장양념에 짭잘하게 조려낸 음식입니다. 위치는 12시부터 3시 방향에 위치하고 있습니다.',
+        'dish-3': '3번 음식은 밥이며, 도시락의 정중앙 원형 칸에 위치합니다.',
+        'dish-2': '묵샐러드는 묵과 상추 양파 등을 간장소스에 버무린 음식입니다. 위치는 6시부터 9시방향에 위치하고 있습니다.',
+        'dish-4': '시래기 나물 무침은 시래기를 삶아 부드럽게 만든 후 된장이나 간장 등 갖은 양념에 무쳐 만드는 전통적인 반찬입니다. 위치는 3시부터 6시 방향에 위치하고 있습니다.'
+    };
+
+    // **[외관 안내 텍스트]** 도시락 외관 설명 텍스트
+    const bentoAppearanceText = "이 도시락은 가로 20cm, 세로 19cm의 직사각형 형태이며, 뚜껑에 시계방향으로 1시부터 12시 방향이 점자로 표시되어 있고, 도시락 옆면 12시 방향에 표시를 해두었습니다. 도시락은 중앙에 밥칸을 두고 4가지의 반찬칸이 둘러싼 모양이며 안내페이지에서 메뉴 설명 및 위치와 영양정보와 알레르기 정보를 표기해 두었습니다. 필요하신 것이 있으면 페이지 하단에 상담연결 버튼을 눌러 문의해 주십시오.";
+    
+    // 전체 메뉴 안내 텍스트 조합 (index.html에서는 사용되지 않지만, 오류 방지를 위해 정의)
+    const allMenuText = "오늘의 도시락 메뉴는 훈제삼겹살, 연근조림, 밥, 묵샐러드, 시래기 나물 무침으로 구성되어 있습니다. 중앙의 동그란 칸에 밥이 위치하여 있고, 12시부터 3시 방향에 연근조림이 3시부터 6시 방향에 시래기 나물 무침이 6시부터 9시 방향에 묵샐러드 9시부터 12시 방향에 훈제 삼겹살이 위치하고 있습니다. 각각 메뉴의 설명은 아래의 버튼들을 누르시면 음성으로 안내해 드리겠습니다.";
+
+
+    // 2. TTS (Text-to-Speech) 함수 정의
+    function speakText(text) {
+        if ('speechSynthesis' in window) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ko-KR'; 
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utterance);
+        } else {
+            console.error('이 브라우저는 음성 안내 기능을 지원하지 않습니다.');
+        }
+    }
+
+    // 3. 버튼에 이벤트 리스너 연결
+    document.addEventListener('DOMContentLoaded', () => {
+        
+        // **도시락 외관 버튼 연결**
+        const appearanceBtn = document.querySelector('.voice-icon-btn');
+        if (appearanceBtn) {
+            appearanceBtn.addEventListener('click', () => {
+                speakText(bentoAppearanceText);
+            });
+        }
+        
+        // **[참고]** index.html에는 .full-menu-btn과 .dish-item 버튼이 없으므로, 
+        // 해당 연결 코드는 menu-location.html 파일에서만 실행됩니다.
+        
+        // 브라우저 탭을 닫거나 이동할 때 음성 안내 중지 (접근성 개선)
+        window.addEventListener('beforeunload', () => {
+            if ('speechSynthesis' in window) {
+                 window.speechSynthesis.cancel();
+            }
+        });
+    });
+</script>
+</body>
+</html>
